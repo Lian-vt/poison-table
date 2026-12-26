@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>毒見カード（仮）</title>
-<meta name="claude:search" content="数字だけの仮カードで遊ぶ、毒見がテーマの逆転カードゲームの試作版。18枚のカードから1枚引いて1枚出し、7の毒が出ると強弱が逆転する。CPU相手に2〜4人戦で遊べる。カードは数字ごとに色分けされ、落ち着いた赤と緑の卓が切り替わる、ラブレター風の短い心理戦カードゲーム。">
+<meta name="claude:search" content="数字だけの仮カードで遊ぶ、毒見がテーマの逆転カードゲームの試作版。18枚のカードから1枚引いて1枚出し、4の毒が出ると強弱が逆転する。CPU相手に2〜4人戦で遊べる。カードは数字ごとに色分けされ、落ち着いた赤と緑の卓が切り替わる、ラブレター風の短い心理戦カードゲーム。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#4a2f3a;--deep:#38222b;--ink:#f7efe9;--hot:#f0c75e;--card:#f7efe9;--num:#38222b}
 body.rev{--bg:#34513f;--deep:#253c2e}
-.q0{--card:#86694e;--num:#fff}.q1{--card:#5a6472;--num:#fff}.q2{--card:#6a4fa3;--num:#fff}.q3{--card:#b53838;--num:#fff}.q4{--card:#1c769f;--num:#fff}.q5{--card:#b35612;--num:#fff}.q6{--card:#2b7a4b;--num:#fff}.q7{--card:#ac2c83;--num:#fff}.q8{--card:#e0b13a;--num:#2c1d00}
+.q0{--card:#efe4cb;--num:#3a2c1c}.q1{--card:#6a4fa3;--num:#fff}.q2{--card:#b53838;--num:#fff}.q3{--card:#1c769f;--num:#fff}.q4{--card:#ac2c83;--num:#fff}.q5{--card:#5a6472;--num:#fff}.q6{--card:#b35612;--num:#fff}.q7{--card:#2b7a4b;--num:#fff}.q8{--card:#e0b13a;--num:#2c1d00}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;transition:background .5s}
 h1,h2,.n{font-weight:900;line-height:1.1;margin:0}
@@ -20,7 +20,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);background:var(--deep);p
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 [hidden]{display:none!important}
 .c{background:var(--card);color:var(--num);border:3px solid #f7efe9;border-radius:12px;display:grid;place-content:center;justify-items:center;text-align:center;padding:4px;font-weight:700;line-height:1.25}
-.c .n{font-size:48px}.c small{font-size:17px;font-weight:900}.c small+small{font-size:13px;font-weight:500;margin-top:2px}
+.c .n{font-size:48px}.c small{font-size:15px;font-weight:900;white-space:nowrap}.c small+small{font-size:13px;font-weight:500;margin-top:2px;white-space:normal}#hand .c small:first-of-type{font-size:17px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 
@@ -38,7 +38,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);background:var(--deep);p
 <div class="fan" id="fan" aria-hidden="true"></div>
 <h1>毒見カード（仮）</h1>
 <p>最後まで残るか、山札が切れたときに一番強い数字を持っていれば勝ちです。</p>
-<div class="box" style="margin:0 0 16px"><h2>遊び方</h2><ol style="margin:0;padding-left:1.4em"><li>最初に1枚もらう。これが自分の強さ</li><li>自分の番に1枚引いて、2枚になる</li><li>どちらか1枚を出すと、効果が起きる</li><li>残した1枚が、新しい自分の強さになる</li></ol><p style="margin:0">ふだんは大きい数字ほど強く、<b>7の「毒」が出ると、小さい数字ほど強くなります。</b></p></div>
+<div class="box" style="margin:0 0 16px"><h2>遊び方</h2><ol style="margin:0;padding-left:1.4em"><li>最初に1枚もらう。これが自分の強さ</li><li>自分の番に1枚引いて、2枚になる</li><li>どちらか1枚を出すと、効果が起きる</li><li>残した1枚が、新しい自分の強さになる</li></ol><p style="margin:0">ふだんは大きい数字ほど強く、<b>4の「毒」が出ると、小さい数字ほど強くなります。</b></p></div>
 <label>名前<input type="text" id="name" maxlength="10" autocomplete="off" placeholder="名前を入れる"></label>
 <div class="box"><h2>CPUと遊ぶ</h2><label class="k"><input type="checkbox" id="slow" checked>1手ごとに止めて説明する</label><div class="row"><button class="go" data-cpu="2">2人戦</button><button class="go" data-cpu="3">3人戦</button><button class="go" data-cpu="4">4人戦</button></div></div>
 <div class="box" id="net"><h2>みんなで遊ぶ</h2>
@@ -67,7 +67,7 @@ input[type=text]{width:100%;border:2px solid var(--ink);background:var(--deep);p
 .pl{display:flex!important;flex-wrap:wrap;gap:3px;min-height:27px;margin:4px 0}.pl i{font-style:normal;background:var(--card);color:var(--num);border-radius:4px;width:20px;height:27px;display:grid;place-items:center;font-weight:900;font-size:15px}.pl i:last-child{outline:2px solid var(--hot)}
 #hand.pick{margin-top:18px}
 #mine{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
-#mid{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;min-height:128px}#mid .c{height:118px}#say{margin:0;font-weight:700}#say p{margin:0 0 4px}
+#mid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;min-height:128px}#mid .c{height:118px}#say{margin:0;font-weight:700}#say p{margin:0 0 4px}
 #left{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:12px 0;text-align:center}#left div{background:var(--card);color:var(--num);border:2px solid #f7efe9;font-weight:700;border-radius:7px;padding:3px 0;font-size:13px}#left div .n{font-size:20px;border:0;background:none}#left .z{opacity:.25}#sc{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px;margin-top:10px}#sc::before{content:'';order:1;flex:1;height:3px;background:var(--hot);border-radius:2px}#sc b{color:var(--hot)}#sc span,#sc b{order:0}#sc :last-child{order:2}
 #hand{display:flex;justify-content:center;gap:12px;min-height:164px}#hand .c{position:relative;width:140px;height:156px;padding:6px;transition:transform .15s}#hand .c.sel{transform:translateY(-8px);outline:4px solid var(--hot)}#hand .c:disabled{opacity:.6}#hand.pick .c::after{content:'残す';position:absolute;top:-12px;left:50%;translate:-50%;background:#f7efe9;color:#38222b;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:900}#hand.pick .c.sel::after{content:'出す';background:var(--hot)}#hand.pick .c{opacity:1!important}
 #act{min-height:104px;text-align:center;margin-top:12px}#act p{margin:0 0 8px}#act .g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:10px}#act .g button{padding:0;font-size:19px}#act .g button{background:var(--card);color:var(--num);border-color:transparent}#act .g .sel{border-color:#fff;outline:3px solid var(--hot)}#act .go{min-width:200px}
@@ -76,7 +76,7 @@ details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:1
 #boom{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--deep);color:var(--ink);pointer-events:none;animation:bm 1.1s forwards;z-index:9}#boom .n{font-size:min(38vw,220px)}
 #ev{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:8;overflow:auto}
 #ev>div{background:var(--deep);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:18px;width:min(440px,100%);display:grid;gap:12px;justify-items:center;text-align:center}
-#ev h2{font-size:22px;overflow-wrap:anywhere}#ev .c{width:104px;height:128px}.vs{display:flex;gap:14px;align-items:center;font-weight:900}.vs>div{display:grid;gap:4px;justify-items:center}#ev p{margin:0}#ev .w{background:var(--bg);border-radius:10px;padding:10px 12px;width:100%;font-weight:700}#ev .go{width:100%}
+#ev h2{font-size:22px;overflow-wrap:anywhere}#ev .c{width:116px;height:136px}.vs{display:flex;gap:14px;align-items:center;font-weight:900}.vs>div{display:grid;gap:4px;justify-items:center}#ev p{margin:0}#ev .w{background:var(--bg);border-radius:10px;padding:10px 12px;width:100%;font-weight:700}#ev .go{width:100%}
 @keyframes bm{0%{clip-path:circle(0)}25%,70%{clip-path:circle(100%);opacity:1}100%{clip-path:circle(100%);opacity:0}}
 </style>
 <div id="game">
@@ -94,12 +94,13 @@ details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:1
 <div id="ev" hidden role="dialog" aria-live="polite"></div>
 <script>
 {
-const CNT=[2,4,2,2,2,2,1,2,1];
-const NAME=['新人','推理','のぞく','決闘','防御','捨てさせ','交換','毒','主人'];
-const FX=['出しても何も起きない。手元に残すと、毒のときは最強。','1人の数字を当てる（0は言えない）。当たれば相手は脱落。','1人の手札をこっそり見る。','残した札を1人と比べて、弱いほうが脱落。同じなら何も起きない。','次の自分の番まで、ほかの人の効果を受けない。','1人に手札を捨てさせて、引き直させる。自分に使ってもよい。8を捨てたら脱落、7を捨てたら強弱が逆転。山札がなければ何も起きない。','1人と手札を交換する。','強い弱いが逆転する。もう一度出ると元に戻る。','自分からは出せない。捨てさせられると脱落。'];
-const SHORT=['出しても何も起きない。毒のときは最強','数字を当てて脱落させる','手札をのぞく','残した札どうしで勝負','次の番まで守られる','捨てさせて引き直させる','手札を交換する','強い弱いが逆転','捨てると脱落'];
-const LIST=['出しても何も起きない。毒のときは最強','1人の数字を当てる。当たれば脱落（0は言えない）','1人の手札をこっそり見る','残した札を1人と比べ、弱いほうが脱落','次の自分の番まで守られる','1人（自分も可）に捨てさせ、引き直させる','1人と手札を交換する','強い弱いが逆転する','自分からは出せない。捨てると脱落'];
-const AIM=[0,1,1,1,0,1,1,0,0];
+const CNT=[2,2,2,2,2,4,2,1,1];
+const NAME=['人形','シスター','護衛','踊り子','アルケミスト','探偵','画家','執事','女主人'];
+const EFF=['効果なし','のぞく','決闘','防御','毒','推理','捨てさせ','交換','出せない'];
+const FX=['出しても何も起きない。手元に残すと、毒のときは最強。','1人の手札をこっそり見る。','残した札を1人と比べて、弱いほうが脱落。同じなら何も起きない。','次の自分の番まで、ほかの人の効果を受けない。','強い弱いが逆転する。もう一度出ると元に戻る。','1人の数字を当てる（0は言えない）。当たれば相手は脱落。','1人に手札を捨てさせて、引き直させる。自分に使ってもよい。8を捨てたら脱落、4を捨てたら強弱が逆転。山札がなければ何も起きない。','1人と手札を交換する。','自分からは出せない。捨てさせられると脱落。'];
+const SHORT=['出しても何も起きない。毒のときは最強','手札をのぞく','残した札どうしで勝負','次の番まで守られる','強い弱いが逆転','数字を当てて脱落させる','捨てさせて引き直させる','手札を交換する','捨てると脱落'];
+const LIST=['出しても何も起きない。毒のときは最強','1人の手札をこっそり見る','残した札を1人と比べ、弱いほうが脱落','次の自分の番まで守られる','強い弱いが逆転する','1人の数字を当てる。当たれば脱落（0は言えない）','1人（自分も可）に捨てさせ、引き直させる','1人と手札を交換する','自分からは出せない。捨てると脱落'];
+const AIM=[0,1,1,0,0,1,1,1,0];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ri=n=>Math.floor(Math.random()*n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
@@ -119,23 +120,23 @@ const targets=(s,p)=>s.alive.map((a,q)=>a&&q!==p&&!s.prot[q]?q:-1).filter(q=>q>=
 function guesses(s,p){const r=[];for(let g=1;g<9;g++)if(CNT[g]-s.disc[g]-(s.hand[p]===g)-(s.extra===g)>0)r.push(g);return r}
 function legal(s,m){
   const p=s.turn;if(!s.drawn||s.over||!m||m.c===8||(m.c!==s.hand[p]&&m.c!==s.extra))return false;
-  if(m.c===5&&m.t===p&&s.deck.length)return true;if(!AIM[m.c]||(m.c===1&&!guesses(s,p).length))return true;const ts=targets(s,p);if(!ts.length)return true;
-  return ts.includes(m.t)&&(m.c!==1||guesses(s,p).includes(m.g));
+  if(m.c===6&&m.t===p&&s.deck.length)return true;if(!AIM[m.c]||(m.c===5&&!guesses(s,p).length))return true;const ts=targets(s,p);if(!ts.length)return true;
+  return ts.includes(m.t)&&(m.c!==5||guesses(s,p).includes(m.g));
 }
 function act(s,m){
   const p=s.turn,c=m.c;if(s.hand[p]===c)s.hand[p]=s.extra;s.extra=-1;s.disc[c]++;if(s.pile)s.pile[p].push(c);
   for(const k of s.know)if(k[p]===c)k[p]=-1;
-  const t=AIM[c]&&(targets(s,p).includes(m.t)||(c===5&&m.t===p&&s.deck.length))?m.t:-1;s.last={p,c,t,g:m.g,d:s.deck.length};if(s.log)s.acts++;
+  const t=AIM[c]&&(targets(s,p).includes(m.t)||(c===6&&m.t===p&&s.deck.length))?m.t:-1;s.last={p,c,t,g:m.g,d:s.deck.length};if(s.log)s.acts++;
   if(AIM[c]&&t<0)say(s,`{${p}}が${c}を出した。効果なし。`);
-  else if(c===1){say(s,`{${p}}が{${t}}に「${m.g}でしょ？」`);if(s.hand[t]===m.g)out(s,t);else say(s,'はずれ。')}
-  else if(c===2){s.know[p][t]=s.hand[t];say(s,`{${p}}が{${t}}の手札をのぞいた。`);say(s,`{${t}}の手札は${s.hand[t]}。`,[p])}
-  else if(c===3){say(s,`{${p}}が{${t}}に決闘を挑んだ。`);const a=s.hand[p],b=s.hand[t];s.last.cmp=[a,b];if(a===b){s.know[p][t]=b;s.know[t][p]=a;say(s,'同じ数字で引き分け。')}else out(s,beats(s,a,b)?t:p)}
-  else if(c===4){s.prot[p]=true;say(s,`{${p}}は次の番まで守られる。`)}
-  else if(c===5){
-    if(!s.deck.length)say(s,`{${p}}が5を出した。山札がないので効果なし。`);
-    else{say(s,t===p?`{${p}}が自分の手札を捨てて、引き直した。`:`{${p}}が{${t}}の手札を捨てさせた。`);const h=s.hand[t];if(h===8)out(s,t);else{s.disc[h]++;if(s.pile)s.pile[t].push(h);say(s,`捨てたのは${h}。`);if(h===7)poison(s);s.hand[t]=s.deck.pop();for(const k of s.know)k[t]=-1}}}
-  else if(c===6){say(s,`{${p}}が{${t}}と手札を交換した。`);const h=s.hand[p];s.hand[p]=s.hand[t];s.hand[t]=h;s.know.forEach((k,q)=>{if(q!==p&&q!==t)[k[p],k[t]]=[k[t],k[p]]});s.know[p][t]=s.hand[t];s.know[t][p]=s.hand[p]}
-  else if(c===7){say(s,`{${p}}が毒を盛った。`);poison(s)}
+  else if(c===5){say(s,`{${p}}が{${t}}に「${m.g}でしょ？」`);if(s.hand[t]===m.g)out(s,t);else say(s,'はずれ。')}
+  else if(c===1){s.know[p][t]=s.hand[t];say(s,`{${p}}が{${t}}の手札をのぞいた。`);say(s,`{${t}}の手札は${s.hand[t]}。`,[p])}
+  else if(c===2){say(s,`{${p}}が{${t}}に決闘を挑んだ。`);const a=s.hand[p],b=s.hand[t];s.last.cmp=[a,b];if(a===b){s.know[p][t]=b;s.know[t][p]=a;say(s,'同じ数字で引き分け。')}else out(s,beats(s,a,b)?t:p)}
+  else if(c===3){s.prot[p]=true;say(s,`{${p}}は次の番まで守られる。`)}
+  else if(c===6){
+    if(!s.deck.length)say(s,`{${p}}が6を出した。山札がないので効果なし。`);
+    else{say(s,t===p?`{${p}}が自分の手札を捨てて、引き直した。`:`{${p}}が{${t}}の手札を捨てさせた。`);const h=s.hand[t];if(h===8)out(s,t);else{s.disc[h]++;if(s.pile)s.pile[t].push(h);say(s,`捨てたのは${h}。`);if(h===4)poison(s);s.hand[t]=s.deck.pop();for(const k of s.know)k[t]=-1}}}
+  else if(c===7){say(s,`{${p}}が{${t}}と手札を交換した。`);const h=s.hand[p];s.hand[p]=s.hand[t];s.hand[t]=h;s.know.forEach((k,q)=>{if(q!==p&&q!==t)[k[p],k[t]]=[k[t],k[p]]});s.know[p][t]=s.hand[t];s.know[t][p]=s.hand[p]}
+  else if(c===4){say(s,`{${p}}が毒を盛った。`);poison(s)}
   else say(s,`{${p}}が0を出した。何も起きない。`);
   if(live(s)<2||!s.deck.length){s.over=true;return}
   do s.turn=(s.turn+1)%s.n;while(!s.alive[s.turn]);s.drawn=false;
@@ -143,10 +144,10 @@ function act(s,m){
 function winners(s){const a=s.alive.map((x,i)=>x?i:-1).filter(i=>i>=0);return a.filter(i=>!a.some(j=>beats(s,s.hand[j],s.hand[i])))}
 
 /* ---- CPU：見えている情報だけで先を試し打ちする ---- */
-function options(s){const p=s.turn,r=[];for(const c of new Set([s.hand[p],s.extra])){if(c===8)continue;const ts=AIM[c]&&(c!==1||guesses(s,p).length)?targets(s,p):[];if(c===5&&s.deck.length)r.push({c,t:p});if(!ts.length)r.push({c});else for(const t of ts){const k=s.know[p][t];if(c===1){const gs=guesses(s,p);for(const g of gs.includes(k)?[k]:gs)r.push({c,t,g})}else r.push({c,t})}}return r}
-function quick(s){let b=-1e9,bm;const p=s.turn;for(const m of options(s)){const keep=s.hand[p]===m.c?s.extra:s.hand[p],rv=m.c===7?!s.rev:s.rev,st=rv?8-keep:keep;let v=st*.1;
-  if(m.t!=null){const k=s.know[p][m.t];if(m.c===1)v+=k===m.g?5:.25*(CNT[m.g]-s.disc[m.g]);if(m.c===3)v+=k>=0?(k===keep?0:beats(s,keep,k)?5:-5):(st-4.5)*.35;if(m.c===2)v+=.3;if(m.c===5)v=m.t===p?(keep===8?-9:.45):v+(k===8?5:.3);if(m.c===6)v=(k>=0?(rv?8-k:k):4)*.1}
-  if(m.c===4)v+=.35;v+=Math.random()*.4;if(v>b){b=v;bm=m}}return bm}
+function options(s){const p=s.turn,r=[];for(const c of new Set([s.hand[p],s.extra])){if(c===8)continue;const ts=AIM[c]&&(c!==5||guesses(s,p).length)?targets(s,p):[];if(c===6&&s.deck.length)r.push({c,t:p});if(!ts.length)r.push({c});else for(const t of ts){const k=s.know[p][t];if(c===5){const gs=guesses(s,p);for(const g of gs.includes(k)?[k]:gs)r.push({c,t,g})}else r.push({c,t})}}return r}
+function quick(s){let b=-1e9,bm;const p=s.turn;for(const m of options(s)){const keep=s.hand[p]===m.c?s.extra:s.hand[p],rv=m.c===4?!s.rev:s.rev,st=rv?8-keep:keep;let v=st*.1;
+  if(m.t!=null){const k=s.know[p][m.t];if(m.c===5)v+=k===m.g?5:.25*(CNT[m.g]-s.disc[m.g]);if(m.c===2)v+=k>=0?(k===keep?0:beats(s,keep,k)?5:-5):(st-4.5)*.35;if(m.c===1)v+=.3;if(m.c===6)v=m.t===p?(keep===8?-9:.45):v+(k===8?5:.3);if(m.c===7)v=(k>=0?(rv?8-k:k):4)*.1}
+  if(m.c===3)v+=.35;v+=Math.random()*.4;if(v>b){b=v;bm=m}}return bm}
 function think(s){
   const ms=options(s),p=s.turn;if(ms.length<2)return ms[0];const w=ms.map(()=>0);
   for(let it=0;it<24;it++){
@@ -235,7 +236,7 @@ setInterval(()=>{
 
 /* ---- 画面 ---- */
 function page(id){for(const x of['home','lobby','table'])$(x).hidden=x!==id;if(id!=='table'){document.body.classList.remove('rev');$('ev').hidden=true}}
-const card=(c,tag='div',at='')=>`<${tag} class="c q${+c}" ${at}><span class="n">${c}</span><small>${NAME[c]}</small></${tag}>`;
+const card=(c,tag='div',at='',tx=EFF[c])=>`<${tag} class="c q${+c}" ${at}><span class="n">${c}</span><small>${NAME[c]}</small><small>${tx}</small></${tag}>`;
 const line=t=>esc(t).replace(/\{(\d)\}/g,(_,i)=>+i===V.me?'あなた':esc(V.names[i]));
 function show(v){
   const fresh=!V||V.round!==v.round;if(fresh||V.no!==v.no||v.over)sel={};if(fresh)wasRev=false;V=v;
@@ -247,19 +248,19 @@ function meaning(v){
   const{p,c,t,g}=v.last,P=who(p),T=t>=0?who(t):'',dead=i=>!v.alive[i];
   if(AIM[c]&&t<0)return'狙える相手がいなかったので、何も起きませんでした。';
   if(c===0)return'0には効果がありません。何も変わりません。';
-  if(c===1)return dead(t)?`${T}の手札は、言われたとおり${+g}でした。当てられたので脱落です。`:`${T}の手札は${+g}ではありませんでした。何も変わりません。`;
-  if(c===2)return p===v.me?`${T}の手札は${+v.know[t]}です。上の枠にも表示しておきます。`:t===v.me?`${P}に、あなたの手札を知られました。1で狙われるかもしれません。`:`${P}だけが、${T}の手札を知りました。`;
-  if(c===3)return dead(t)||dead(p)?`${v.last.cmp?`${P}の${+v.last.cmp[0]}と、${T}の${+v.last.cmp[1]}を比べました。`:'手元に残した札どうしを比べました。'}いまは${v.rev?'小さい':'大きい'}ほうが強いので、${dead(t)?T:P}が負けて脱落しました。`:'同じ数字だったので、どちらも脱落しません。';
-  if(c===4)return`次の${P}の番まで、だれも${P}を狙えません。`;
-  if(c===5)return v.deckAtPlay===0?'山札がないので、何も起きませんでした。':dead(t)?`${T}は8を捨てたので、脱落です。`:`${T}は手札を捨てて、新しい1枚を引きました。${t===v.me&&v.hand>=0?`あなたの手札は${+v.hand}になりました。`:''}`;
-  if(c===6)return p===v.me||t===v.me?`あなたの手札は${+v.hand}になりました。相手の手札もわかっています。`:`${P}と${T}は、お互いの手札を知っています。`;
+  if(c===5)return dead(t)?`${T}の手札は、言われたとおり${+g}でした。当てられたので脱落です。`:`${T}の手札は${+g}ではありませんでした。何も変わりません。`;
+  if(c===1)return p===v.me?`${T}の手札は${+v.know[t]}です。上の枠にも表示しておきます。`:t===v.me?`${P}に、あなたの手札を知られました。5で狙われるかもしれません。`:`${P}だけが、${T}の手札を知りました。`;
+  if(c===2)return dead(t)||dead(p)?`${v.last.cmp?`${P}の${+v.last.cmp[0]}と、${T}の${+v.last.cmp[1]}を比べました。`:'手元に残した札どうしを比べました。'}いまは${v.rev?'小さい':'大きい'}ほうが強いので、${dead(t)?T:P}が負けて脱落しました。`:'同じ数字だったので、どちらも脱落しません。';
+  if(c===3)return`次の${P}の番まで、だれも${P}を狙えません。`;
+  if(c===6)return v.deckAtPlay===0?'山札がないので、何も起きませんでした。':dead(t)?`${T}は8を捨てたので、脱落です。`:`${T}は手札を捨てて、新しい1枚を引きました。${t===v.me&&v.hand>=0?`あなたの手札は${+v.hand}になりました。`:''}`;
+  if(c===7)return p===v.me||t===v.me?`あなたの手札は${+v.hand}になりました。相手の手札もわかっています。`:`${P}と${T}は、お互いの手札を知っています。`;
   return`いまから、${v.rev?'小さい':'大きい'}数字ほど強くなります。${v.me>=0&&v.alive[v.me]?`あなたの手札は${+v.hand}です。`:''}`;
 }
 function event(v){
   const id=v.round+'-'+v.acts;if(!v.acts||id===seen)return;seen=id;
   const{p,c,t}=v.last,ls=v.log.filter(l=>l.no===v.log[v.log.length-1].no);
-  const cmp=v.last.cmp,face=c===3&&cmp?`<div class="vs"><div>${who(p)}${card(+cmp[0])}</div><b>VS</b><div>${who(t)}${card(+cmp[1])}</div></div>`:card(c);
-  $('ev').innerHTML=`<div><h2>${who(p)}${t===p?'（自分に）':t>=0?' → '+who(t):''}</h2>${c===3&&cmp?'<p>3で決闘。残した札どうしの勝負</p>':''}${face}<div>${ls.map(l=>`<p>${line(l.t)}</p>`).join('')}</div><p class="w">${meaning(v)}</p>${v.slow?'<button class="go" id="next">次へ</button>':''}</div>`;
+  const cmp=v.last.cmp,face=c===2&&cmp?`<div class="vs"><div>${who(p)}${card(+cmp[0])}</div><b>VS</b><div>${who(t)}${card(+cmp[1])}</div></div>`:card(c);
+  $('ev').innerHTML=`<div><h2>${who(p)}${t===p?'（自分に）':t>=0?' → '+who(t):''}</h2>${c===2&&cmp?'<p>2で決闘。残した札どうしの勝負</p>':''}${face}<div>${ls.map(l=>`<p>${line(l.t)}</p>`).join('')}</div><p class="w">${meaning(v)}</p>${v.slow?'<button class="go" id="next">次へ</button>':''}</div>`;
   $('ev').hidden=false;clearTimeout(evT);
   if(v.slow)$('next').focus({preventScroll:true});else evT=setTimeout(closeEv,3800);
 }
@@ -268,12 +269,12 @@ $('ev').onclick=e=>{if(!V||!V.slow||e.target.id==='next')closeEv()};
 function ending(v){
   const w=v.win,al=v.alive.map((a,i)=>a?i:-1).filter(i=>i>=0);
   let h=al.length<2?`<p>${who(al[0])}以外の全員が脱落しました。</p>`:`<p>山札が切れたので、手札を見せ合いました。<br><b>${al.map(i=>`${who(i)} ${+v.open[i]}`).join('、')}</b><br>いまは${v.rev?'毒が効いているので、小さい':'大きい'}数字ほど強いです。</p>`;
-  const f=v.me>=0&&v.fell[v.me];if(f)h+=`<p>あなたは${f.by===v.me?'自分が出した':who(f.by)+'の'}${f.c}（${NAME[f.c]}）で脱落しました。</p>`;
+  const f=v.me>=0&&v.fell[v.me];if(f)h+=`<p>あなたは${f.by===v.me?'自分が出した':who(f.by)+'の'}${f.c}・${NAME[f.c]}（${EFF[f.c]}）で脱落しました。</p>`;
   return h;
 }
 const pile=(v,q)=>`<span class="pl" aria-label="出した札 ${v.pile[q].map(Number).join(' ')||'なし'}">${v.pile[q].map(x=>`<i class="q${+x}">${+x}</i>`).join('')}</span>`;
 function paint(){
-  const v=V,my=v.me>=0&&v.turn===v.me&&v.drawn&&!v.over,c=sel.c,aims=x=>AIM[x]&&(x!==1||v.guesses.length)?v.targets:[];
+  const v=V,my=v.me>=0&&v.turn===v.me&&v.drawn&&!v.over,c=sel.c,aims=x=>AIM[x]&&(x!==5||v.guesses.length)?v.targets:[];
   document.body.classList.toggle('rev',v.rev);
   $('str').textContent=v.rev?'小さいほど強い':'大きいほど強い';$('deck').textContent=`山札 残り${v.deck}枚`;
   const ps=[];for(let k=v.me<0?0:1;k<v.n;k++)ps.push(((v.me<0?0:v.me)+k)%v.n);
@@ -288,7 +289,7 @@ function paint(){
   [...$('dl').children].forEach((li,i)=>li.classList.toggle('have',v.hand===i||v.extra===i));
   $('log').innerHTML=v.log.slice().reverse().map(l=>`<p>${line(l.t)}</p>`).join('')||'<p>まだありません。</p>';
   const hs=v.me<0?[]:[v.hand,v.extra].filter(x=>x>=0);
-  $('hand').hidden=v.me<0;$('hand').innerHTML=hs.map((x,i)=>card(x,'button',`data-h="${i}" ${my&&x!==8?'':'disabled'} ${my||v.over||x===8?'':'style="opacity:1"'}`).replace('</small>',`</small><small>${SHORT[x]}</small>`)).join('');
+  $('hand').hidden=v.me<0;$('hand').innerHTML=hs.map((x,i)=>card(x,'button',`data-h="${i}" ${my&&x!==8?'':'disabled'} ${my||v.over||x===8?'':'style="opacity:1"'}`,SHORT[x])).join('');
   $('hand').classList.toggle('pick',sel.i!=null);if(sel.i!=null)$('hand').children[sel.i]?.classList.add('sel');
   $('mine').innerHTML=v.me>=0&&v.pile[v.me].length?'あなたが出した札'+pile(v,v.me):'';
   $('act0').textContent=v.me<0||!hs.length?'':my?'あなたの番。1枚出して、1枚残す':'あなたの手札（いまの強さ）';
@@ -298,15 +299,15 @@ function paint(){
   else if(!v.alive[v.me])h='<p>あなたは脱落しました。続きを見守りましょう。</p>';
   else if(!my)h=`<p>${esc(v.names[v.turn])}の番です。${v.prot[v.me]?'あなたは守られています。':''}</p>`;
   else if(c==null)h=`<p>あなたの番です。出すカードを選んでください。${hs.includes(8)?'<br>8は自分からは出せません。':''}</p>`;
-  else{const aim=aims(c).length,ready=!aim||(sel.t!=null&&(c!==1||sel.g!=null));
-    const keep=sel.i?v.hand:v.extra;h=`<p>${FX[c]}${c===5&&sel.t===v.me?'':`<br><b>残るのは${keep}（${NAME[keep]}）です。</b>`}${AIM[c]&&!aim&&sel.t!==v.me?'<br>いま出しても効果なしになります。':''}</p>`;
-    if(c===5&&v.self5)h+=`<p><button id="self" ${sel.t===v.me?'style="background:var(--hot);color:#2a0410"':''}>自分に使う（${keep}を捨てる${keep===8?'＝脱落':''}）</button></p>`;
+  else{const aim=aims(c).length,ready=!aim||(sel.t!=null&&(c!==5||sel.g!=null));
+    const keep=sel.i?v.hand:v.extra;h=`<p>${FX[c]}${c===6&&sel.t===v.me?'':`<br><b>残るのは${keep}・${NAME[keep]}（${EFF[keep]}）です。</b>`}${AIM[c]&&!aim&&sel.t!==v.me?'<br>いま出しても効果なしになります。':''}</p>`;
+    if(c===6&&v.self5)h+=`<p><button id="self" ${sel.t===v.me?'style="background:var(--hot);color:#2a0410"':''}>自分に使う（${keep}を捨てる${keep===8?'＝脱落':''}）</button></p>`;
     if(aim&&sel.t==null)h+='<p><b>上の点線の枠から、相手を選んでください。</b></p>';
-    if(c===1&&aim&&sel.t!=null)h+='<div class="g">'+[1,2,3,4,5,6,7,8].map(g=>`<button data-g="${g}" class="n q${g} ${sel.g===g?'sel':''}" ${v.guesses.includes(g)?'':'disabled'}>${g}</button>`).join('')+'</div>';
+    if(c===5&&aim&&sel.t!=null)h+='<div class="g">'+[1,2,3,4,5,6,7,8].map(g=>`<button data-g="${g}" class="n q${g} ${sel.g===g?'sel':''}" ${v.guesses.includes(g)?'':'disabled'}>${g}</button>`).join('')+'</div>';
     h+=`<button class="go" id="play" ${ready?'':'disabled'}>${c}を出す</button>`}
   $('act').innerHTML=h;
 }
-$('hand').onclick=e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const i=+b.dataset.h,c=[V.hand,V.extra][i];sel={i,c};if(AIM[c]&&c!==5&&V.targets.length===1&&(c!==1||V.guesses.length))sel.t=V.targets[0];paint()};
+$('hand').onclick=e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const i=+b.dataset.h,c=[V.hand,V.extra][i];sel={i,c};if(AIM[c]&&c!==6&&V.targets.length===1&&(c!==5||V.guesses.length))sel.t=V.targets[0];paint()};
 $('ops').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&!b.disabled){sel.t=+b.dataset.t;paint()}};
 $('act').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.id==='self'){sel.t=sel.t===V.me?null:V.me;paint()}
@@ -319,7 +320,7 @@ $('start').onclick=()=>{const n=Math.max(+$('size').value,seats.length,2);['CPU 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').textContent);$('copy').textContent='コピーしました'}catch{$('copy').textContent='下のURLを長押ししてコピーしてください'}};
 let quitT=0;$('quit').onclick=()=>{if($('quit').dataset.y){clearTimeout(quitT);delete $('quit').dataset.y;$('quit').textContent='やめる';leave()}else{$('quit').dataset.y=1;$('quit').textContent='本当にやめる？';quitT=setTimeout(()=>{delete $('quit').dataset.y;$('quit').textContent='やめる'},3000)}};
 $('fan').innerHTML=CNT.map((_,i)=>`<i class="n q${i}" style="height:${54+i*9}px">${i}</i>`).join('');
-$('dl').innerHTML=LIST.map((t,i)=>`<li><i class="q${i}">${i}</i><div><b>${NAME[i]}</b><em>${CNT[i]}枚</em><br>${t}</div></li>`).join('');
+$('dl').innerHTML=LIST.map((t,i)=>`<li><i class="q${i}">${i}</i><div><b>${NAME[i]}</b>・${EFF[i]}<em>${CNT[i]}枚</em><br>${t}</div></li>`).join('');
 try{if(localStorage.dokumiList==='0')$('rules').open=false}catch{}
 $('rules').ontoggle=()=>{try{localStorage.dokumiList=$('rules').open?'1':'0'}catch{}};
 try{$('name').value=localStorage.dokumiName||''}catch{}
