@@ -71,20 +71,23 @@ input[type=text]{width:100%;border:2px solid var(--ink);background:var(--deep);p
 #left{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:12px 0;text-align:center}#left div{background:var(--card);color:var(--num);border:2px solid #f7efe9;font-weight:700;border-radius:7px;padding:3px 0;font-size:13px}#left div .n{font-size:20px;border:0;background:none}#left .z{opacity:.25}#sc{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14px;margin-top:10px}#sc::before{content:'';order:1;flex:1;height:3px;background:var(--hot);border-radius:2px}#sc b{color:var(--hot)}#sc span,#sc b{order:0}#sc :last-child{order:2}
 #hand{display:flex;justify-content:center;gap:12px;min-height:164px}#hand .c{position:relative;width:140px;height:156px;padding:6px;transition:transform .15s}#hand .c.sel{transform:translateY(-8px);outline:4px solid var(--hot)}#hand .c:disabled{opacity:.6}#hand.pick .c::after{content:'残す';position:absolute;top:-12px;left:50%;translate:-50%;background:#f7efe9;color:#38222b;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:900}#hand.pick .c.sel::after{content:'出す';background:var(--hot)}#hand.pick .c{opacity:1!important}
 #act{min-height:104px;text-align:center;margin-top:12px}#act p{margin:0 0 8px}#act .g{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:10px}#act .g button{padding:0;font-size:19px}#act .g button{background:var(--card);color:var(--num);border-color:transparent}#act .g .sel{border-color:#fff;outline:3px solid var(--hot)}#act .go{min-width:200px}
-details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:10px}summary{min-height:28px;font-weight:700;cursor:pointer}#log p{margin:4px 0;font-size:14px}#rules dl{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;margin:10px 0}#rules dt{font-size:20px}#rules dd{margin:0}
+details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:10px}summary{min-height:28px;font-weight:700;cursor:pointer}#log p{margin:4px 0;font-size:14px}#rules ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}#rules li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;border-radius:9px;padding:3px;line-height:1.35;font-size:14px}#rules li i{font-style:normal;background:var(--card);color:var(--num);border:2px solid #f7efe9;border-radius:7px;height:42px;display:grid;place-items:center;font-size:21px;font-weight:900}#rules li.have{background:var(--bg);outline:2px solid var(--hot)}#rules li b{font-size:15px}#rules li em{font-style:normal;color:var(--hot);font-weight:700;margin-left:6px}#rules p{margin:8px 0 4px;font-size:14px}
+@media(min-width:860px){main:has(#table:not([hidden])){max-width:1120px}#table:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}#table:has(#rules:not([open])){grid-template-columns:minmax(0,1fr) 180px}#rules{margin:0;position:sticky;top:12px}}
 #boom{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:var(--deep);color:var(--ink);pointer-events:none;animation:bm 1.1s forwards;z-index:9}#boom .n{font-size:min(38vw,220px)}
 #ev{position:fixed;inset:0;background:#0009;display:grid;place-items:center;padding:16px;z-index:8;overflow:auto}
 #ev>div{background:var(--deep);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:18px;width:min(440px,100%);display:grid;gap:12px;justify-items:center;text-align:center}
 #ev h2{font-size:22px;overflow-wrap:anywhere}#ev .c{width:104px;height:128px}.vs{display:flex;gap:14px;align-items:center;font-weight:900}.vs>div{display:grid;gap:4px;justify-items:center}#ev p{margin:0}#ev .w{background:var(--bg);border-radius:10px;padding:10px 12px;width:100%;font-weight:700}#ev .go{width:100%}
 @keyframes bm{0%{clip-path:circle(0)}25%,70%{clip-path:circle(100%);opacity:1}100%{clip-path:circle(100%);opacity:0}}
 </style>
+<div id="game">
 <div id="top"><div><div class="n" id="str"></div><span id="deck"></span></div><button id="quit">やめる</button></div>
 <div id="ops"></div>
 <div id="mid"><div id="last"></div><div id="say" role="status"></div></div>
 <div id="sc"></div><div id="left" style="margin-top:4px" aria-label="まだ見えていない枚数"></div>
 <div id="mine"></div><div id="act0" style="text-align:center;font-weight:700;margin-bottom:6px"></div><div id="hand"></div><div id="act"></div>
 <details><summary>履歴</summary><div id="log"></div></details>
-<details id="rules"><summary>カードの効果</summary><dl id="dl"></dl><p>山札が切れたら手札を見せ合い、一番強い人の勝ち。同じ数字なら引き分け。</p></details>
+</div>
+<details id="rules" open><summary>カード一覧（全18枚）</summary><ul id="dl"></ul><p>山札が切れたら手札を見せ合い、一番強い人の勝ち。同じ数字なら引き分け。</p></details>
 </section>
 </main>
 
@@ -95,6 +98,7 @@ const CNT=[2,4,2,2,2,2,1,2,1];
 const NAME=['新人','推理','のぞく','決闘','防御','捨てさせ','交換','毒','主人'];
 const FX=['出しても何も起きない。手元に残すと、毒のときは最強。','1人の数字を当てる（0は言えない）。当たれば相手は脱落。','1人の手札をこっそり見る。','残した札を1人と比べて、弱いほうが脱落。同じなら何も起きない。','次の自分の番まで、ほかの人の効果を受けない。','1人に手札を捨てさせて、引き直させる。自分に使ってもよい。8を捨てたら脱落、7を捨てたら強弱が逆転。山札がなければ何も起きない。','1人と手札を交換する。','強い弱いが逆転する。もう一度出ると元に戻る。','自分からは出せない。捨てさせられると脱落。'];
 const SHORT=['出しても何も起きない。毒のときは最強','数字を当てて脱落させる','手札をのぞく','残した札どうしで勝負','次の番まで守られる','捨てさせて引き直させる','手札を交換する','強い弱いが逆転','捨てると脱落'];
+const LIST=['出しても何も起きない。毒のときは最強','1人の数字を当てる。当たれば脱落（0は言えない）','1人の手札をこっそり見る','残した札を1人と比べ、弱いほうが脱落','次の自分の番まで守られる','1人（自分も可）に捨てさせ、引き直させる','1人と手札を交換する','強い弱いが逆転する','自分からは出せない。捨てると脱落'];
 const AIM=[0,1,1,1,0,1,1,0,0];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ri=n=>Math.floor(Math.random()*n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -281,6 +285,7 @@ function paint(){
   $('say').innerHTML=v.log.filter(l=>l.no===no).map(l=>`<p>${line(l.t)}</p>`).join('')||'<p>手札が配られました。</p>';
   $('sc').innerHTML=v.rev?'<b>強い</b><span>弱い</span>':'<span>弱い</span><b>強い</b>';
   $('left').innerHTML=CNT.map((n,i)=>{const r=n-v.disc[i]-(v.hand===i)-(v.extra===i);return`<div class="q${i} ${r?'':'z'}"><div class="n">${i}</div>残${r}</div>`}).join('');
+  [...$('dl').children].forEach((li,i)=>li.classList.toggle('have',v.hand===i||v.extra===i));
   $('log').innerHTML=v.log.slice().reverse().map(l=>`<p>${line(l.t)}</p>`).join('')||'<p>まだありません。</p>';
   const hs=v.me<0?[]:[v.hand,v.extra].filter(x=>x>=0);
   $('hand').hidden=v.me<0;$('hand').innerHTML=hs.map((x,i)=>card(x,'button',`data-h="${i}" ${my&&x!==8?'':'disabled'} ${my||v.over||x===8?'':'style="opacity:1"'}`).replace('</small>',`</small><small>${SHORT[x]}</small>`)).join('');
@@ -314,7 +319,9 @@ $('start').onclick=()=>{const n=Math.max(+$('size').value,seats.length,2);['CPU 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').textContent);$('copy').textContent='コピーしました'}catch{$('copy').textContent='下のURLを長押ししてコピーしてください'}};
 let quitT=0;$('quit').onclick=()=>{if($('quit').dataset.y){clearTimeout(quitT);delete $('quit').dataset.y;$('quit').textContent='やめる';leave()}else{$('quit').dataset.y=1;$('quit').textContent='本当にやめる？';quitT=setTimeout(()=>{delete $('quit').dataset.y;$('quit').textContent='やめる'},3000)}};
 $('fan').innerHTML=CNT.map((_,i)=>`<i class="n q${i}" style="height:${54+i*9}px">${i}</i>`).join('');
-$('dl').innerHTML=FX.map((t,i)=>`<dt class="n">${i}</dt><dd><b>${NAME[i]}</b>（${CNT[i]}枚）<br>${t}</dd>`).join('');
+$('dl').innerHTML=LIST.map((t,i)=>`<li><i class="q${i}">${i}</i><div><b>${NAME[i]}</b><em>${CNT[i]}枚</em><br>${t}</div></li>`).join('');
+try{if(localStorage.dokumiList==='0')$('rules').open=false}catch{}
+$('rules').ontoggle=()=>{try{localStorage.dokumiList=$('rules').open?'1':'0'}catch{}};
 try{$('name').value=localStorage.dokumiName||''}catch{}
 $('name').oninput=()=>{try{localStorage.dokumiName=$('name').value}catch{}};
 const inClaude=!!window.claude||/claude/.test(location.hostname);if(inClaude){$('net').hidden=true;$('nonet').hidden=false}
