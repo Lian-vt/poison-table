@@ -63,6 +63,8 @@ input[type=text]{width:100%;border:2px solid var(--ink);background:var(--deep);p
 #ops{display:grid;gap:8px;margin:12px 0}
 .op{background:var(--deep);border:3px solid transparent;border-radius:12px;padding:8px;text-align:left;min-height:104px;display:block;width:100%;font-weight:500;line-height:1.4}
 .op b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.op span{display:block;font-size:13px}.op.on{border-color:var(--ink)}.op.can{border-color:var(--hot);border-style:dashed}.op.sel{background:var(--hot);color:#2a0410;border-style:solid}.rev .op.sel{color:#fff}.op.out{opacity:.4}
+.pl{display:flex!important;flex-wrap:wrap;gap:3px;min-height:27px;margin:4px 0}.pl i{font-style:normal;background:var(--card);color:var(--num);border-radius:4px;width:20px;height:27px;display:grid;place-items:center;font-weight:900;font-size:15px}.pl i:last-child{outline:2px solid var(--hot)}
+#mine{display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;margin-bottom:8px}
 #mid{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;min-height:128px}#mid .c{height:118px}#say{margin:0;font-weight:700}#say p{margin:0 0 4px}
 #left{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:12px 0;text-align:center}#left div{background:var(--deep);border-radius:7px;padding:3px 0;font-size:13px}#left .n{font-size:18px}#left .z{opacity:.3}
 #hand{display:flex;justify-content:center;gap:12px;min-height:164px}#hand .c{width:140px;height:156px;padding:6px;transition:transform .15s}#hand .c.sel{transform:translateY(-8px);outline:4px solid var(--hot)}#hand .c:disabled{opacity:.5}
@@ -79,7 +81,7 @@ details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:1
 <div id="ops"></div>
 <div id="mid"><div id="last"></div><div id="say" role="status"></div></div>
 <div id="left" aria-label="まだ見えていない枚数"></div>
-<div id="act0" style="text-align:center;font-weight:700;margin-bottom:6px"></div><div id="hand"></div><div id="act"></div>
+<div id="mine"></div><div id="act0" style="text-align:center;font-weight:700;margin-bottom:6px"></div><div id="hand"></div><div id="act"></div>
 <details><summary>履歴</summary><div id="log"></div></details>
 <details id="rules"><summary>カードの効果</summary><dl id="dl"></dl><p>山札が切れたら手札を見せ合い、一番強い人の勝ち。同じ数字なら引き分け。</p></details>
 </section>
@@ -89,9 +91,9 @@ details{background:var(--deep);border-radius:12px;padding:10px 14px;margin-top:1
 <script>
 {
 const CNT=[2,4,2,2,2,2,1,2,1];
-const NAME=['なし','推理','のぞく','決闘','防御','捨てさせ','交換','毒','主人'];
-const FX=['何も起きない。','1人の数字を当てる（0は言えない）。当たれば相手は脱落。','1人の手札をこっそり見る。','1人と数字を比べて、弱いほうが脱落。同じなら何も起きない。','次の自分の番まで、ほかの人の効果を受けない。','1人に手札を捨てさせて、引き直させる。8を捨てたら脱落、7を捨てたら毒が効く。山札がなければ何も起きない。','1人と手札を交換する。','強い弱いが逆転する。もう一度出ると元に戻る。','自分からは出せない。捨てさせられると脱落。'];
-const SHORT=['何も起きない','数字を当てて脱落させる','手札をのぞく','数字くらべで勝負','次の番まで守られる','捨てさせて引き直させる','手札を交換する','強い弱いが逆転','捨てると脱落'];
+const NAME=['新人','推理','のぞく','決闘','防御','捨てさせ','交換','毒','主人'];
+const FX=['出しても何も起きない。手元に残すと、毒のときは最強。','1人の数字を当てる（0は言えない）。当たれば相手は脱落。','1人の手札をこっそり見る。','1人と数字を比べて、弱いほうが脱落。同じなら何も起きない。','次の自分の番まで、ほかの人の効果を受けない。','1人に手札を捨てさせて、引き直させる。8を捨てたら脱落、7を捨てたら毒が効く。山札がなければ何も起きない。','1人と手札を交換する。','強い弱いが逆転する。もう一度出ると元に戻る。','自分からは出せない。捨てさせられると脱落。'];
+const SHORT=['出しても何も起きない。毒のときは最強','数字を当てて脱落させる','手札をのぞく','数字くらべで勝負','次の番まで守られる','捨てさせて引き直させる','手札を交換する','強い弱いが逆転','捨てると脱落'];
 const AIM=[0,1,1,1,0,1,1,0,0];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ri=n=>Math.floor(Math.random()*n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -263,6 +265,7 @@ function ending(v){
   const f=v.me>=0&&v.fell[v.me];if(f)h+=`<p>あなたは${f.by===v.me?'自分が出した':who(f.by)+'の'}${f.c}（${NAME[f.c]}）で脱落しました。</p>`;
   return h;
 }
+const pile=(v,q)=>`<span class="pl" aria-label="出した札 ${v.pile[q].map(Number).join(' ')||'なし'}">${v.pile[q].map(x=>`<i>${+x}</i>`).join('')}</span>`;
 function paint(){
   const v=V,my=v.me>=0&&v.turn===v.me&&v.drawn&&!v.over,c=sel.c,aims=x=>AIM[x]&&(x!==1||v.guesses.length)?v.targets:[];
   document.body.classList.toggle('rev',v.rev);
@@ -270,7 +273,7 @@ function paint(){
   const ps=[];for(let k=v.me<0?0:1;k<v.n;k++)ps.push(((v.me<0?0:v.me)+k)%v.n);
   $('ops').style.gridTemplateColumns=`repeat(${v.me<0&&v.n===4?2:ps.length},minmax(0,1fr))`;
   const can=my&&c!=null?aims(c):[];
-  $('ops').innerHTML=ps.map(q=>`<button class="op ${v.turn===q&&!v.over?'on':''} ${v.alive[q]?'':'out'} ${can.includes(q)?'can':''} ${sel.t===q?'sel':''}" data-t="${q}" ${can.includes(q)?'':'disabled style="opacity:'+(v.alive[q]?1:.4)+'"'}><b>${esc(v.names[q])}</b><span>${!v.alive[q]?'脱落':v.open?'手札は'+v.open[q]:v.prot[q]?'守られている':v.turn===q?'考え中…':'手札1枚'}</span>${!v.open&&v.alive[q]&&v.know[q]>=0?`<span>手札は${+v.know[q]}（見た）</span>`:''}<span>出した札 ${v.pile[q].join(' ')||'なし'}</span><span>${v.wins[q]}勝</span></button>`).join('');
+  $('ops').innerHTML=ps.map(q=>`<button class="op ${v.turn===q&&!v.over?'on':''} ${v.alive[q]?'':'out'} ${can.includes(q)?'can':''} ${sel.t===q?'sel':''}" data-t="${q}" ${can.includes(q)?'':'disabled style="opacity:'+(v.alive[q]?1:.4)+'"'}><b>${esc(v.names[q])}</b><span>${!v.alive[q]?'脱落':v.open?'手札は'+v.open[q]:v.prot[q]?'守られている':v.turn===q?'考え中…':'手札1枚'}</span>${!v.open&&v.alive[q]&&v.know[q]>=0?`<span>手札は${+v.know[q]}（見た）</span>`:''}${pile(v,q)}<span>${v.wins[q]}勝</span></button>`).join('');
   $('last').innerHTML=v.last?card(v.last.c):'<div class="c"><small>まだ<br>出ていません</small></div>';
   const no=v.last?v.log.length&&v.log[v.log.length-1].no:0;
   $('say').innerHTML=v.log.filter(l=>l.no===no).map(l=>`<p>${line(l.t)}</p>`).join('')||'<p>手札が配られました。</p>';
@@ -279,6 +282,7 @@ function paint(){
   const hs=v.me<0?[]:[v.hand,v.extra].filter(x=>x>=0);
   $('hand').hidden=v.me<0;$('hand').innerHTML=hs.map((x,i)=>card(x,'button',`data-h="${i}" ${my&&x!==8?'':'disabled'} ${my||v.over||x===8?'':'style="opacity:1"'}`).replace('</small>',`</small><small style="font-weight:500">${SHORT[x]}</small>`)).join('');
   if(sel.i!=null)$('hand').children[sel.i]?.classList.add('sel');
+  $('mine').innerHTML=v.me>=0&&v.pile[v.me].length?'あなたが出した札'+pile(v,v.me):'';
   $('act0').textContent=v.me<0||!hs.length?'':my?'あなたの番。1枚出して、1枚残す':'あなたの手札（いまの強さ）';
   let h='';
   if(v.over){const w=v.win;h=`<h2 style="font-size:28px;margin-bottom:10px">${w.length>1?w.map(i=>i===v.me?'あなた':esc(v.names[i])).join('と')+'の引き分け':w[0]===v.me?'あなたの勝ち！':esc(v.names[w[0]])+'の勝ち'}</h2>${ending(v)}<p>逆転 ${v.flips}回${v.me>=0?`・あなたは${v.wins[v.me]}勝`:''}</p>`+(host?'<button class="go" id="again">もう1戦</button>':'<p>次の試合を待っています。</p>')}
